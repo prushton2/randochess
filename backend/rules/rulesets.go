@@ -159,4 +159,21 @@ var AllRulesets map[string]Ruleset = map[string]Ruleset{
 		GetWinner: rsf.CheckersGetWinner,
 		InitBoard: rsf.CheckersInitBoard,
 	},
+	"Splitsies": {
+		Name:        "Splitsies",
+		Description: "Chess",
+		PieceRules: map[board.PieceType]func(board.Board, int) ([]int, []int){
+			board.Pawn:   rsf.DefaultPawn,
+			board.Rook:   rsf.DefaultRook,
+			board.Knight: rsf.DefaultKnight,
+			board.Bishop: rsf.DefaultBishop,
+			board.King:   rsf.DefaultKing,
+			board.Queen:  rsf.DefaultQueen,
+		},
+		Width:     8,
+		Height:    8,
+		Move:      rsf.DefaultMove,
+		GetWinner: rsf.DefaultGetWinner,
+		InitBoard: rsf.SplitsiesInitBoard,
+	},
 }
