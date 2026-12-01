@@ -163,7 +163,7 @@ var AllRulesets map[string]Ruleset = map[string]Ruleset{
 		Name:        "Splitsies",
 		Description: "Chess",
 		PieceRules: map[board.PieceType]func(board.Board, int) ([]int, []int){
-			board.Pawn:   rsf.DefaultPawn,
+			board.Pawn:   rsf.SplitsiesPawn,
 			board.Rook:   rsf.DefaultRook,
 			board.Knight: rsf.DefaultKnight,
 			board.Bishop: rsf.DefaultBishop,

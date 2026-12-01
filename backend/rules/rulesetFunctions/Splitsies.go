@@ -78,3 +78,30 @@ func SplitsiesInitBoard(self *board.Board) error {
 
 	return nil
 }
+
+// TODO: Finish this. Pawns should be able to move backwards since theres no proper tracking for which pawn started where
+func SplitsiesPawn(self board.Board, start int) ([]int, []int) {
+	var validMoveLocations []int = make([]int, 0)
+	var validTakeLocations []int = make([]int, 0)
+
+	var team = self.Pieces[start].GetPieceTeam()
+
+	if self.Pieces[start*self.Width].GetPieceTeam() == board.NoTeam {
+		validMoveLocations = append(validMoveLocations, start*self.Width)
+	}
+
+	// fix for skipping over pawn
+	if self.Pieces[start*2*self.Width].GetPieceTeam() == board.NoTeam && !self.Pieces[start].GetPieceMoved() {
+		validMoveLocations = append(validMoveLocations, start*2*self.Width)
+	}
+
+	if self.Pieces[start*self.Width+1].GetPieceTeam() == team.OtherTeam() {
+		validTakeLocations = append(validTakeLocations, start*self.Width+1)
+	}
+
+	if self.Pieces[start*self.Width-1].GetPieceTeam() == team.OtherTeam() {
+		validTakeLocations = append(validTakeLocations, start*self.Width-1)
+	}
+
+	return validMoveLocations, validTakeLocations
+}
